@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koko & Co. — Japanese-Inspired Home Learning for Kids Ages 4–6</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================
+       CSS VARIABLES & RESET
+    ============================ */
+    :root {
+      --orange:  #FFA734;
+      --green:   #91C764;
+      --purple:  #8385CA;
+      --blue:    #57B4E8;
+      --pink:    #FB5682;
+      --yellow:  #F8D021;
+      --white:   #FFFFFF;
+      --dark:    #3B2D6E;
+      --text:    #2D2040;
+      --gray:    #6B7280;
+      --light-orange: #FFF6E8;
+      --light-green:  #F0F9E8;
+      --light-purple: #F0F0FA;
+      --light-blue:   #EBF6FD;
+      --light-pink:   #FFF0F4;
+      --light-yellow: #FFFBE8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    img { max-width: 100%; display: block; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ============================
+       BUTTONS
+    ============================ */
+    .btn-primary {
+      display: inline-block;
+      background: var(--pink);
+      color: var(--white);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      padding: 16px 36px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(251,86,130,0.35);
+      letter-spacing: 0.3px;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(251,86,130,0.45);
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background: var(--orange);
+      color: var(--white);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 13px 28px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 14px rgba(255,167,52,0.35);
+    }
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255,167,52,0.45);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: var(--purple);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 12px 28px;
+      border-radius: 50px;
+      border: 2.5px solid var(--purple);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover {
+      background: var(--purple);
+      color: var(--white);
+    }
+
+    /* ============================
+       NAVBAR
+    ============================ */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: var(--white);
+      border-bottom: 2px solid #F3F3F3;
+      padding: 0 24px;
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-logo img {
+      height: 44px;
+      width: auto;
+    }
+
+    .nav-logo-text {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: 1.4rem;
+      color: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--gray);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--pink); }
+
+    .nav-cta .btn-primary {
+      font-size: 0.95rem;
+      padding: 11px 24px;
+    }
+
+    /* ============================
+       HERO
+    ============================ */
+    .hero {
+      background: var(--white);
+      padding: 72px 0 60px;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      background: var(--light-orange);
+      color: var(--orange);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      color: var(--dark);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span.highlight-orange { color: var(--orange); }
+    .hero h1 span.highlight-pink   { color: var(--pink); }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--gray);
+      margin-bottom: 32px;
+      font-weight: 600;
+      line-height: 1.7;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .hero-cta-note {
+      font-size: 0.85rem;
+      color: var(--gray);
+      font-weight: 600;
+    }
+    .hero-cta-note span { margin-right: 12px; }
+
+    .hero-stars {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 24px;
+      padding: 14px 20px;
+      background: var(--light-yellow);
+      border-radius: 14px;
+      display: inline-flex;
+    }
+
+    .hero-stars .stars { color: var(--yellow); font-size: 1.1rem; }
+    .hero-stars p { font-size: 0.85rem; font-weight: 700; color: var(--text); }
+
+    /* Hero image card */
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-photo-wrap {
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+      position: relative;
+      aspect-ratio: 4/3;
+      background: var(--light-orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-photo-placeholder {
+      text-align: center;
+      color: var(--orange);
+    }
+    .hero-photo-placeholder .big-emoji { font-size: 5rem; display: block; margin-bottom: 12px; }
+    .hero-photo-placeholder p { font-family: 'Fredoka One', cursive; font-size: 1.1rem; color: var(--orange); }
+
+    .hero-badge {
+      position: absolute;
+      bottom: -16px;
+      left: -16px;
+      background: var(--pink);
+      color: var(--white);
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.9rem;
+      padding: 12px 20px;
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(251,86,130,0.4);
+      z-index: 2;
+      line-height: 1.4;
+    }
+
+    .hero-badge-2 {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      background: var(--yellow);
+      color: var(--dark);
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.85rem;
+      padding: 10px 16px;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(248,208,33,0.5);
+      z-index: 2;
+    }
+
+    /* ============================
+       TRUST BAR
+    ============================ */
+    .trust-bar {
+      background: var(--orange);
+      padding: 20px 24px;
+    }
+
+    .trust-bar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--white);
+    }
+
+    .trust-item .t-icon { font-size: 1.4rem; }
+    .trust-item p { font-weight: 700; font-size: 0.9rem; }
+    .trust-item span { font-size: 0.8rem; color: rgba(255,255,255,0.75); display: block; }
+
+    /* ============================
+       PAIN POINTS
+    ============================ */
+    .pain {
+      background: var(--light-orange);
+      padding: 80px 0;
+    }
+
+    .section-label {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 2.4rem;
+      color: var(--dark);
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--gray);
+      font-weight: 600;
+      max-width: 560px;
+    }
+
+    .section-header { margin-bottom: 48px; }
+    .section-header.centered { text-align: center; }
+    .section-header.centered .section-sub { margin: 0 auto; }
+
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .pain-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 4px 20px rgba(255,167,52,0.1);
+      transition: transform 0.2s;
+    }
+    .pain-card:hover { transform: translateY(-4px); }
+
+    .pain-card .icon {
+      font-size: 2rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .pain-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+
+    .pain-card p {
+      font-size: 0.95rem;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    .pain-answer {
+      text-align: center;
+      background: var(--orange);
+      color: var(--white);
+      border-radius: 20px;
+      padding: 28px 40px;
+      font-size: 1.2rem;
+      font-family: 'Fredoka One', cursive;
+    }
+    .pain-answer span { font-family: 'Nunito', sans-serif; font-weight: 600; font-size: 1rem; display: block; margin-top: 6px; opacity: 0.9; }
+
+    /* ============================
+       WHAT IS KOKO
+    ============================ */
+    .what {
+      background: var(--white);
+      padding: 80px 0;
+    }
+
+    .what-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .what-card {
+      text-align: center;
+      padding: 36px 24px;
+      border-radius: 24px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .what-card:hover { transform: translateY(-5px); box-shadow: 0 10px 40px rgba(0,0,0,0.08); }
+
+    .what-card.orange { background: var(--light-orange); }
+    .what-card.green  { background: var(--light-green);  }
+    .what-card.blue   { background: var(--light-blue);   }
+
+    .what-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 20px;
+    }
+
+    .what-card.orange .what-icon { background: var(--orange); }
+    .what-card.green  .what-icon { background: var(--green);  }
+    .what-card.blue   .what-icon { background: var(--blue);   }
+
+    .what-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+
+    .what-card p {
+      font-size: 0.95rem;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    /* ============================
+       HOW IT WORKS
+    ============================ */
+    .how {
+      background: var(--light-green);
+      padding: 80px 0;
+    }
+
+    .how-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      position: relative;
+    }
+
+    .how-steps::before {
+      content: '';
+      position: absolute;
+      top: 44px;
+      left: 18%;
+      right: 18%;
+      height: 3px;
+      background: repeating-linear-gradient(to right, var(--green) 0, var(--green) 8px, transparent 8px, transparent 16px);
+      z-index: 0;
+    }
+
+    .step-card {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-number {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka One', cursive;
+      font-size: 2rem;
+      color: var(--white);
+      margin: 0 auto 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    }
+
+    .step-card:nth-child(1) .step-number { background: var(--orange); }
+    .step-card:nth-child(2) .step-number { background: var(--pink); }
+    .step-card:nth-child(3) .step-number { background: var(--purple); }
+
+    .step-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+
+    .step-card p {
+      font-size: 0.95rem;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    .how-cta {
+      text-align: center;
+      margin-top: 48px;
+    }
+
+    /* ============================
+       LEVEL CARDS
+    ============================ */
+    .levels {
+      background: var(--white);
+      padding: 80px 0;
+    }
+
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .level-card {
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 6px 30px rgba(0,0,0,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .level-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,0.14); }
+
+    .level-header {
+      padding: 28px 28px 20px;
+      color: var(--white);
+    }
+
+    .level-card:nth-child(1) .level-header { background: var(--green); }
+    .level-card:nth-child(2) .level-header { background: var(--blue); }
+    .level-card:nth-child(3) .level-header { background: var(--purple); }
+
+    .level-tag {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.85;
+      margin-bottom: 6px;
+    }
+
+    .level-header h3 {
+      font-size: 1.8rem;
+      margin-bottom: 4px;
+    }
+
+    .level-header .level-age {
+      font-size: 0.9rem;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    .level-body {
+      background: var(--white);
+      padding: 24px 28px 28px;
+    }
+
+    .level-body ul {
+      list-style: none;
+      margin-bottom: 20px;
+    }
+
+    .level-body ul li {
+      font-size: 0.95rem;
+      color: var(--text);
+      padding: 6px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .level-body ul li::before {
+      content: '✦';
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .level-card:nth-child(1) .level-body ul li::before { color: var(--green); }
+    .level-card:nth-child(2) .level-body ul li::before { color: var(--blue); }
+    .level-card:nth-child(3) .level-body ul li::before { color: var(--purple); }
+
+    .level-btn {
+      display: block;
+      text-align: center;
+      padding: 13px;
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--white);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .level-btn:hover { opacity: 0.9; transform: scale(1.02); }
+
+    .level-card:nth-child(1) .level-btn { background: var(--green); }
+    .level-card:nth-child(2) .level-btn { background: var(--blue); }
+    .level-card:nth-child(3) .level-btn { background: var(--purple); }
+
+    /* ============================
+       TESTIMONIALS
+    ============================ */
+    .testimonials {
+      background: var(--light-purple);
+      padding: 80px 0;
+    }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .testi-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 4px 16px rgba(131,133,202,0.1);
+      transition: transform 0.2s;
+    }
+    .testi-card:hover { transform: translateY(-3px); }
+
+    .testi-stars { font-size: 1.1rem; margin-bottom: 14px; color: var(--yellow); }
+
+    .testi-text {
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .testi-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .testi-card:nth-child(1) .testi-avatar { background: var(--light-orange); }
+    .testi-card:nth-child(2) .testi-avatar { background: var(--light-green);  }
+    .testi-card:nth-child(3) .testi-avatar { background: var(--light-blue);   }
+
+    .testi-name {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--dark);
+    }
+
+    .testi-detail {
+      font-size: 0.8rem;
+      color: var(--gray);
+      font-weight: 600;
+    }
+
+    .testi-note {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.9rem;
+      color: var(--purple);
+      font-weight: 700;
+    }
+
+    /* ============================
+       QUIZ TEASER
+    ============================ */
+    .quiz-teaser {
+      background: var(--purple);
+      padding: 80px 0;
+    }
+
+    .quiz-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .quiz-text .section-label { color: var(--yellow); }
+    .quiz-text .section-title { color: var(--white); }
+    .quiz-text .section-sub   { color: rgba(255,255,255,0.85); }
+
+    .quiz-perks {
+      list-style: none;
+      margin: 24px 0 36px;
+    }
+
+    .quiz-perks li {
+      color: rgba(255,255,255,0.95);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quiz-perks li span {
+      width: 24px;
+      height: 24px;
+      background: var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .quiz-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+
+    .quiz-card-label {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--purple);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .quiz-card-q {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--dark);
+      margin-bottom: 20px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .quiz-option {
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 2.5px solid #E5E7EB;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+    .quiz-option:hover { border-color: var(--pink); color: var(--pink); background: var(--light-pink); }
+    .quiz-option.selected { border-color: var(--pink); background: var(--pink); color: var(--white); }
+
+    .quiz-progress {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .quiz-progress-bar {
+      flex: 1;
+      height: 6px;
+      background: #E5E7EB;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .quiz-progress-fill {
+      width: 28%;
+      height: 100%;
+      background: var(--pink);
+      border-radius: 10px;
+    }
+
+    .quiz-progress-text {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gray);
+    }
+
+    /* ============================
+       FOUNDER NOTE
+    ============================ */
+    .founder {
+      background: var(--light-pink);
+      padding: 80px 0;
+    }
+
+    .founder-inner {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .founder-photo {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: var(--light-orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      flex-shrink: 0;
+      border: 6px solid var(--white);
+      box-shadow: 0 8px 30px rgba(251,86,130,0.2);
+    }
+
+    .founder-text .section-label { color: var(--pink); }
+
+    .founder-text blockquote {
+      font-size: 1.15rem;
+      color: var(--text);
+      line-height: 1.8;
+      font-style: italic;
+      margin-bottom: 20px;
+      position: relative;
+      padding-left: 20px;
+      border-left: 4px solid var(--pink);
+    }
+
+    .founder-sig {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--pink);
+    }
+    .founder-sig span { font-family: 'Nunito', sans-serif; font-weight: 600; font-size: 0.9rem; color: var(--gray); display: block; margin-top: 2px; }
+
+    /* ============================
+       FINAL CTA
+    ============================ */
+    .final-cta {
+      background: linear-gradient(135deg, var(--orange) 0%, var(--pink) 100%);
+      padding: 80px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-cta::before {
+      content: '✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦';
+      position: absolute;
+      top: 16px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: rgba(255,255,255,0.2);
+      font-size: 1.2rem;
+      letter-spacing: 8px;
+    }
+
+    .final-cta h2 {
+      font-size: 2.8rem;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .final-cta p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.9);
+      max-width: 520px;
+      margin: 0 auto 36px;
+      font-weight: 600;
+    }
+
+    .final-cta .btn-final {
+      display: inline-block;
+      background: var(--white);
+      color: var(--pink);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      padding: 18px 44px;
+      border-radius: 50px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .final-cta .btn-final:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 40px rgba(0,0,0,0.2);
+    }
+
+    .final-note {
+      margin-top: 18px;
+      color: rgba(255,255,255,0.8);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .final-note span { margin: 0 10px; }
+
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      margin-top: 48px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      text-align: center;
+      color: var(--white);
+    }
+
+    .stat-num {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: 2.2rem;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      opacity: 0.85;
+      font-weight: 700;
+    }
+
+    /* ============================
+       FOOTER
+    ============================ */
+    footer {
+      background: #2D1F5E;
+      padding: 56px 0 28px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand .nav-logo-text {
+      color: var(--white);
+      font-size: 1.5rem;
+    }
+
+    .footer-tagline {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      margin: 10px 0 16px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: transform 0.2s;
+    }
+    .social-icon:hover { transform: translateY(-2px); }
+    .social-icon.tiktok   { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); }
+    .social-icon.instagram { background: var(--pink); }
+    .social-icon.facebook  { background: var(--blue); }
+
+    .footer-col h4 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      color: var(--white);
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.55);
+      transition: color 0.2s;
+      font-weight: 600;
+    }
+    .footer-col ul li a:hover { color: var(--orange); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-bottom p {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.35);
+      font-weight: 600;
+    }
+
+    .footer-colors {
+      display: flex;
+      gap: 6px;
+    }
+
+    .color-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    /* ============================
+       SECTION DIVIDERS
+    ============================ */
+    .wave-divider {
+      line-height: 0;
+      overflow: hidden;
+    }
+
+    /* ============================
+       RESPONSIVE
+    ============================ */
+    @media (max-width: 960px) {
+      .hero-inner,
+      .quiz-inner,
+      .founder-inner { grid-template-columns: 1fr; }
+
+      .hero h1 { font-size: 2.2rem; }
+      .section-title { font-size: 2rem; }
+
+      .pain-grid,
+      .what-grid,
+      .how-steps,
+      .levels-grid,
+      .testi-grid { grid-template-columns: 1fr; }
+
+      .how-steps::before { display: none; }
+
+      .footer-top { grid-template-columns: 1fr 1fr; }
+
+      .trust-bar-inner { gap: 24px; }
+
+      .quiz-options { grid-template-columns: 1fr; }
+
+      .stats-row { gap: 28px; }
+
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 48px 0 40px; }
+      .hero h1 { font-size: 1.9rem; }
+      .final-cta h2 { font-size: 2rem; }
+      .footer-top { grid-template-columns: 1fr; }
+      .founder-inner { grid-template-columns: 1fr; text-align: center; }
+      .founder-text blockquote { text-align: left; }
+    }
+
+    /* ============================
+       ANIMATION
+    ============================ */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .float { animation: float 3.5s ease-in-out infinite; }
+
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(251,86,130,0.4); }
+      70% { box-shadow: 0 0 0 12px rgba(251,86,130,0); }
+      100% { box-shadow: 0 0 0 0 rgba(251,86,130,0); }
+    }
+
+    .btn-primary { animation: pulse-ring 2.5s ease-out infinite; }
+
+    /* Color chip for level */
+    .level-emoji { font-size: 2rem; display: block; margin-bottom: 6px; }
+
+  </style>
+</head>
+<body>
+
+  <!-- ============================
+       NAVBAR
+  ============================ -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <img src="https://www.genspark.ai/api/files/s/fmemSWhS" alt="Koko & Co. Logo" onerror="this.style.display='none'" />
+        <span class="nav-logo-text">Koko &amp; Co.</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#levels">Levels</a></li>
+        <li><a href="#quiz">The Quiz</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="#quiz" class="btn-primary">Start the Quiz →</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================
+       HERO
+  ============================ -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <span class="hero-eyebrow">🌸 Japanese-Inspired Home Learning · Ages 4–6</span>
+          <h1>
+            Every Child Is <span class="highlight-orange">Different.</span><br />
+            Their Learning Should Be <span class="highlight-pink">Too.</span>
+          </h1>
+          <p class="hero-sub">
+            Take Koko's free 2-minute quiz and discover the perfect learning path for your child — built on Japanese-inspired curriculum, designed for home.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#quiz" class="btn-primary">Find My Child's Level — It's Free →</a>
+            <p class="hero-cta-note">
+              <span>⏱ Takes 2 minutes</span>
+              <span>📋 No account needed</span>
+              <span>✨ Instant results</span>
+            </p>
+          </div>
+          <div class="hero-stars">
+            <span class="stars">⭐⭐⭐⭐⭐</span>
+            <p>Trusted by <strong>[X,XXX]+ families</strong> across the US<br /><span>and growing every day 💛</span></p>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-photo-wrap float">
+            <!-- Replace with real kid photo: <img src="YOUR_PHOTO_URL" alt="Child learning with Koko & Co." /> -->
+            <div class="hero-photo-placeholder">
+              <span class="big-emoji">👧🏻📚</span>
+              <p>[ Your hero kid photo here ]</p>
+            </div>
+          </div>
+          <div class="hero-badge">🎯 Personalized<br />just for your child</div>
+          <div class="hero-badge-2">🇯🇵 Shichida-inspired</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       TRUST BAR
+  ============================ -->
+  <div class="trust-bar">
+    <div class="trust-bar-inner">
+      <div class="trust-item">
+        <span class="t-icon">🎌</span>
+        <div>
+          <p>Japanese-Inspired</p>
+          <span>Shichida philosophy</span>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="t-icon">🧒</span>
+        <div>
+          <p>Ages 4–6 Focused</p>
+          <span>Developmentally designed</span>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="t-icon">📦</span>
+        <div>
+          <p>Monthly Materials</p>
+          <span>Delivered digitally</span>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="t-icon">🏠</span>
+        <div>
+          <p>Learn at Home</p>
+          <span>No commute, no stress</span>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="t-icon">🌟</span>
+        <div>
+          <p>3 Learning Levels</p>
+          <span>Quiz-matched to your child</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================
+       PAIN POINTS
+  ============================ -->
+  <section class="pain">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label" style="color: var(--orange);">🤔 Does This Sound Familiar?</p>
+        <h2 class="section-title">You love your child more than anything.<br />But finding the right learning program? <em>That's hard.</em></h2>
+      </div>
+      <div class="pain-grid">
+        <div class="pain-card">
+          <span class="icon">😩</span>
+          <h3>"I don't know where to start."</h3>
+          <p>Every program claims to be the best. But none of them seem built for <em>your</em> child specifically — their pace, their interests, their level.</p>
+        </div>
+        <div class="pain-card">
+          <span class="icon">😤</span>
+          <h3>"Everything feels too easy or too hard."</h3>
+          <p>Generic programs give the same content to all 4-year-olds. But your child isn't generic — they're ahead in some areas and still building in others.</p>
+        </div>
+        <div class="pain-card">
+          <span class="icon">😰</span>
+          <h3>"Is my child ready for school?"</h3>
+          <p>Kindergarten is coming faster than you expected. You want to give them the best foundation — academic, emotional, and life skills included.</p>
+        </div>
+      </div>
+      <div class="pain-answer">
+        That's exactly why Koko & Co. exists. 💛
+        <span>We built a quiz that meets your child exactly where they are — then gives them a learning path made for them.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       WHAT IS KOKO
+  ============================ -->
+  <section class="what" id="about">
+    <div class="container">
+      <div class="section-header centered">
+        <p class="section-label" style="color: var(--purple);">✨ What Is Koko & Co.?</p>
+        <h2 class="section-title">Home learning that grows with your child</h2>
+        <p class="section-sub">A monthly subscription program built on proven Japanese education methods — delivered beautifully to your home.</p>
+      </div>
+      <div class="what-grid">
+        <div class="what-card orange">
+          <div class="what-icon">🎌</div>
+          <h3>Japanese-Inspired Curriculum</h3>
+          <p>Rooted in Shichida and proven Japanese early-education philosophy — teaching math, language, life skills, and values in one cohesive program.</p>
+        </div>
+        <div class="what-card green">
+          <div class="what-icon">🎯</div>
+          <h3>Personalized to Your Child</h3>
+          <p>Our 2-minute placement quiz finds your child's exact starting level — no guessing, no wasted weeks on things they already know.</p>
+        </div>
+        <div class="what-card blue">
+          <div class="what-icon">📅</div>
+          <h3>Monthly & Manageable</h3>
+          <p>New materials every month, designed for 15–20 minutes a day. No overwhelm, no classroom pressure — just joyful learning at home.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       HOW IT WORKS
+  ============================ -->
+  <section class="how" id="how">
+    <div class="container">
+      <div class="section-header centered">
+        <p class="section-label" style="color: var(--green);">🗺️ How It Works</p>
+        <h2 class="section-title">From quiz to learning in 3 simple steps</h2>
+        <p class="section-sub">No confusing setup. No guessing. Just a clear, beautiful learning path made for your child.</p>
+      </div>
+      <div class="how-steps">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3>Take the Free Quiz</h3>
+          <p>Answer 7 simple questions about your child. Koko guides you through every step — no stress, no wrong answers. Takes 2 minutes.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3>Get Your Child's Level</h3>
+          <p>Instantly receive your child's personalized placement — Level 1, 2, or 3 — with a clear explanation of why it's right for them.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3>Start Learning Together</h3>
+          <p>Download Month 1 materials, print your worksheets, and begin. New materials arrive every month — your child grows, Koko grows with them.</p>
+        </div>
+      </div>
+      <div class="how-cta">
+        <a href="#quiz" class="btn-secondary">Take the Free Quiz Now →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       LEVELS
+  ============================ -->
+  <section class="levels" id="levels">
+    <div class="container">
+      <div class="section-header centered">
+        <p class="section-label" style="color: var(--blue);">📚 The 3 Learning Levels</p>
+        <h2 class="section-title">Where does your child start?</h2>
+        <p class="section-sub">Our quiz finds the perfect fit. Here's what each level covers:</p>
+      </div>
+      <div class="levels-grid">
+        <!-- Level 1 -->
+        <div class="level-card">
+          <div class="level-header">
+            <span class="level-emoji">🌱</span>
+            <p class="level-tag">Level 1</p>
+            <h3>Foundations</h3>
+            <p class="level-age">Typical age: ~3.5–4.5 years</p>
+          </div>
+          <div class="level-body">
+            <ul>
+              <li>Numbers 1–10 recognition &amp; counting</li>
+              <li>Letters A–Z &amp; phonics introduction</li>
+              <li>Pencil grip &amp; tracing skills</li>
+              <li>Basic life skills &amp; independence</li>
+              <li>Focus &amp; sit-still skills (5–10 min)</li>
+            </ul>
+            <a href="#quiz" class="level-btn">Start Level 1 →</a>
+          </div>
+        </div>
+        <!-- Level 2 -->
+        <div class="level-card">
+          <div class="level-header">
+            <span class="level-emoji">🌿</span>
+            <p class="level-tag">Level 2</p>
+            <h3>Growing Skills</h3>
+            <p class="level-age">Typical age: ~4.5–5.5 years</p>
+          </div>
+          <div class="level-body">
+            <ul>
+              <li>Addition &amp; subtraction up to 10</li>
+              <li>CVC word reading &amp; sight words</li>
+              <li>Writing name &amp; simple words</li>
+              <li>Intermediate life skills</li>
+              <li>Focused learning (10–15 min)</li>
+            </ul>
+            <a href="#quiz" class="level-btn">Join Level 2 Waitlist →</a>
+          </div>
+        </div>
+        <!-- Level 3 -->
+        <div class="level-card">
+          <div class="level-header">
+            <span class="level-emoji">🌳</span>
+            <p class="level-tag">Level 3</p>
+            <h3>School Ready</h3>
+            <p class="level-age">Typical age: ~5.5–6.5 years</p>
+          </div>
+          <div class="level-body">
+            <ul>
+              <li>Subtraction &amp; early multiplication</li>
+              <li>Reading simple sentences &amp; stories</li>
+              <li>Writing full sentences</li>
+              <li>Advanced life skills &amp; values</li>
+              <li>Structured learning (15–20 min)</li>
+            </ul>
+            <a href="#quiz" class="level-btn">Join Level 3 Waitlist →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       TESTIMONIALS
+  ============================ -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-header centered">
+        <p class="section-label" style="color: var(--purple);">💬 What Parents Are Saying</p>
+        <h2 class="section-title">Real families. Real results.</h2>
+        <p class="section-sub">Join hundreds of parents who found the perfect starting point for their child.</p>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+          <p class="testi-text">"I was overwhelmed trying to figure out where my daughter stood. The quiz gave me clarity in 2 minutes that I'd been searching for for months. We started Level 1 and she's thriving!"</p>
+          <div class="testi-author">
+            <div class="testi-avatar">👩🏻</div>
+            <div>
+              <p class="testi-name">[Parent Name]</p>
+              <p class="testi-detail">Mom of a 4-year-old · Level 1</p>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+          <p class="testi-text">"My son was bored with every other program — it was all too easy. The quiz placed him in Level 2 and suddenly he's engaged, excited, and actually asking to do his worksheets!"</p>
+          <div class="testi-author">
+            <div class="testi-avatar">👩🏾</div>
+            <div>
+              <p class="testi-name">[Parent Name]</p>
+              <p class="testi-detail">Dad of a 5-year-old · Level 2</p>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+          <p class="testi-text">"The Japanese-inspired approach is exactly what I was looking for. It teaches not just academics but values and life skills too. This is what I wished I had growing up."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">👩🏼</div>
+            <div>
+              <p class="testi-name">[Parent Name]</p>
+              <p class="testi-detail">Mom of a 5.5-year-old · Level 2</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="testi-note">⭐ 4.9/5 average rating · [XX] verified reviews · Real beta families</p>
+    </div>
+  </section>
+
+  <!-- ============================
+       QUIZ TEASER
+  ============================ -->
+  <section class="quiz-teaser" id="quiz">
+    <div class="container">
+      <div class="quiz-inner">
+        <div class="quiz-text">
+          <p class="section-label">🧩 The Koko Placement Quiz</p>
+          <h2 class="section-title">7 questions.<br />Instant results.<br />No wrong answers.</h2>
+          <p class="section-sub">Koko guides you through each question with warmth and zero pressure. The quiz adapts to your answers — and delivers a personalized result page with your child's perfect starting level.</p>
+          <ul class="quiz-perks">
+            <li><span>✓</span> Takes only 2 minutes</li>
+            <li><span>✓</span> No account or payment needed</li>
+            <li><span>✓</span> Personalized result + next steps</li>
+            <li><span>✓</span> Parent-friendly language throughout</li>
+          </ul>
+          <a href="#" class="btn-primary">Start the Free Quiz Now →</a>
+        </div>
+        <div class="quiz-card">
+          <p class="quiz-card-label">Question 2 of 7</p>
+          <p class="quiz-card-q">How does your child do with numbers? 🔢</p>
+          <div class="quiz-options">
+            <div class="quiz-option">Still learning to count to 5</div>
+            <div class="quiz-option selected">Can count to 10 easily</div>
+            <div class="quiz-option">Does simple adding!</div>
+            <div class="quiz-option">Counts to 20+</div>
+          </div>
+          <div class="quiz-progress">
+            <div class="quiz-progress-bar"><div class="quiz-progress-fill"></div></div>
+            <span class="quiz-progress-text">2 / 7</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       FOUNDER NOTE
+  ============================ -->
+  <section class="founder">
+    <div class="container">
+      <div class="founder-inner">
+        <div class="founder-photo">👩🏻</div>
+        <div class="founder-text">
+          <p class="section-label">💌 A Note from Our Founder</p>
+          <blockquote>
+            "I grew up with Shichida education in Japan — and it shaped who I am. When I moved to the US, I couldn't find a program that honored that same philosophy of whole-child learning. So I built it. Koko & Co. is the program I wish every child could have — one that sees them as a whole person, not just a test score. Your child deserves that too."
+          </blockquote>
+          <p class="founder-sig">
+            Rui
+            <span>Founder, Koko & Co. · Japanese-inspired educator & mom</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       FINAL CTA
+  ============================ -->
+  <section class="final-cta">
+    <div class="container">
+      <h2>Your child's learning journey<br />starts with one quiz.</h2>
+      <p>Free. 2 minutes. Instant results. No credit card. No commitment. Just clarity — and a path forward made for <em>your</em> child.</p>
+      <a href="#quiz" class="btn-final">Find My Child's Perfect Level — Free →</a>
+      <p class="final-note">
+        <span>⏱ 2 minutes</span>
+        <span>📋 No account needed</span>
+        <span>💛 Instant results</span>
+        <span>🎌 Japanese-inspired</span>
+      </p>
+      <div class="stats-row">
+        <div class="stat-item">
+          <span class="stat-num">[X,XXX]+</span>
+          <span class="stat-label">Families enrolled</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">4.9★</span>
+          <span class="stat-label">Average rating</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">3</span>
+          <span class="stat-label">Learning levels</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">$19</span>
+          <span class="stat-label">per month</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       FOOTER
+  ============================ -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="nav-logo" style="margin-bottom: 10px;">
+            <img src="https://www.genspark.ai/api/files/s/fmemSWhS" alt="Koko & Co." style="height:38px" onerror="this.style.display='none'" />
+            <span class="nav-logo-text">Koko &amp; Co.</span>
+          </div>
+          <p class="footer-tagline">Learn • Explore • Glow<br />Japanese-inspired home learning for ages 4–6.</p>
+          <div class="footer-social">
+            <a href="#" class="social-icon tiktok">🎵</a>
+            <a href="#" class="social-icon instagram">📸</a>
+            <a href="#" class="social-icon facebook">👥</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Program</h4>
+          <ul>
+            <li><a href="#">How It Works</a></li>
+            <li><a href="#">Level 1 — Foundations</a></li>
+            <li><a href="#">Level 2 — Growing Skills</a></li>
+            <li><a href="#">Level 3 — School Ready</a></li>
+            <li><a href="#">Pricing</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Learn</h4>
+          <ul>
+            <li><a href="#">Our Philosophy</a></li>
+            <li><a href="#">Shichida Method</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="#">About Rui</a></li>
+            <li><a href="#">Community</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Use</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Koko & Co. · All rights reserved · Made with 💛 for curious kids everywhere</p>
+        <div class="footer-colors">
+          <div class="color-dot" style="background: var(--orange);" title="Energy"></div>
+          <div class="color-dot" style="background: var(--green);"  title="Growth"></div>
+          <div class="color-dot" style="background: var(--purple);" title="Creativity"></div>
+          <div class="color-dot" style="background: var(--blue);"   title="Trust"></div>
+          <div class="color-dot" style="background: var(--pink);"   title="Joy"></div>
+          <div class="color-dot" style="background: var(--yellow);" title="Happiness"></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
